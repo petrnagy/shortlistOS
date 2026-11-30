@@ -27,7 +27,6 @@ import { HiMiniMinusSmall, HiMiniPlusSmall } from "react-icons/hi2";
 import type { PricingPlan } from "../pricing/components/PricingCards";
 import { PageHead } from "~/components/PageHead";
 import { env } from "~/env";
-import { siteMetadata } from "~/utils/site-metadata";
 import {
   getPricingPlans,
   PricingCards,
@@ -43,6 +42,7 @@ const powerpackSignupHref = "/signup?withPowerpack=yes";
 const githubUrl = env.NEXT_PUBLIC_GITHUB_URL ?? "#";
 
 export default function HomeView() {
+  const lead = t`Track every opportunity, email, scheduled interview, and follow-up in one private workspace. Get the Powerpack to automate your search.`;
   const workspaceFeatures = [
     {
       title: t`A pipeline built specifically for job hunting`,
@@ -162,10 +162,10 @@ export default function HomeView() {
     <Layout>
       <PageHead
         title="shortlistOS | Job hunting is hard. Tracking it shouldn't be."
-        shareDescription={siteMetadata.description}
+        shareDescription={lead}
       />
       <main className="relative z-10 flex w-full flex-col">
-        <Hero />
+        <Hero lead={lead} />
         <TrustStrip />
         <ProductPreview />
         <Section
@@ -212,7 +212,7 @@ export default function HomeView() {
   );
 }
 
-function Hero() {
+function Hero({ lead }: { lead: string }) {
   return (
     <section className="px-4 pt-28 sm:pt-32 lg:pt-36">
       <div className="mx-auto flex max-w-[900px] flex-col items-center text-center">
@@ -220,7 +220,7 @@ function Hero() {
           {t`Job hunting is hard. Tracking it shouldn't be.`}
         </h1>
         <p className="mt-5 max-w-[620px] text-base leading-[1.95rem] text-light-950 dark:text-dark-900 sm:text-lg sm:leading-[2.15rem]">
-          {t`Track every opportunity, email, scheduled interview, and follow-up in one private workspace. Get the Powerpack to automate your search.`}
+          {lead}
         </p>
         <div className="mt-7 flex flex-col items-center gap-3 sm:flex-row sm:items-start">
           <div className="flex w-full flex-col items-center sm:w-44">
