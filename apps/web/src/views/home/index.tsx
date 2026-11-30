@@ -27,6 +27,7 @@ import { HiMiniMinusSmall, HiMiniPlusSmall } from "react-icons/hi2";
 import type { PricingPlan } from "../pricing/components/PricingCards";
 import { PageHead } from "~/components/PageHead";
 import { env } from "~/env";
+import { siteMetadata } from "~/utils/site-metadata";
 import {
   getPricingPlans,
   PricingCards,
@@ -159,7 +160,10 @@ export default function HomeView() {
 
   return (
     <Layout>
-      <PageHead title="shortlistOS | Job hunting is hard. Tracking it shouldn't be." />
+      <PageHead
+        title="shortlistOS | Job hunting is hard. Tracking it shouldn't be."
+        shareDescription={siteMetadata.description}
+      />
       <main className="relative z-10 flex w-full flex-col">
         <Hero />
         <TrustStrip />
