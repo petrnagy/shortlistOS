@@ -19,17 +19,14 @@ import { LinguiProviderWrapper } from "~/providers/lingui";
 import { ModalProvider } from "~/providers/modal";
 import { PopupProvider } from "~/providers/popup";
 import { api } from "~/utils/api";
+import { siteMetadata } from "~/utils/site-metadata";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   display: "swap",
 });
 
-export const metadata = {
-  title: "shortlistOS",
-  description: "The open source Trello alternative",
-  icons: [{ rel: "icon", url: "/favicon.ico" }],
-};
+export const metadata = siteMetadata;
 
 export const viewport: Viewport = {
   width: "device-width",
