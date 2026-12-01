@@ -3,6 +3,17 @@ import { env } from "next-runtime-env";
 
 import { siteMetadata } from "~/utils/site-metadata";
 
+const PRODUCTION_SHARE_ORIGIN = "https://shortlistos.co";
+
+function getShareUrl() {
+  const baseUrl = env("NEXT_PUBLIC_BASE_URL") ?? PRODUCTION_SHARE_ORIGIN;
+  const shareUrl = new URL("/", baseUrl);
+
+  return shareUrl.hostname === "app.shortlistos.co"
+    ? new URL(PRODUCTION_SHARE_ORIGIN)
+    : shareUrl;
+}
+
 export const PageHead = ({
   title,
   shareDescription,
@@ -10,9 +21,7 @@ export const PageHead = ({
   title: string;
   shareDescription?: string;
 }) => {
-  const shareUrl = shareDescription
-    ? new URL("/", env("NEXT_PUBLIC_BASE_URL") ?? "https://app.shortlistos.co")
-    : undefined;
+  const shareUrl = shareDescription ? getShareUrl() : undefined;
   const imageUrl = shareUrl
     ? new URL("/images/shortlistos-share.png", shareUrl).href
     : undefined;
