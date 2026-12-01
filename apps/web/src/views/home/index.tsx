@@ -161,7 +161,7 @@ export default function HomeView() {
   return (
     <Layout>
       <PageHead
-        title="shortlistOS | Job hunting is hard. Tracking it shouldn't be."
+        title="shortlistOS: a personal job-search CRM"
         shareTitle="shortlistOS: a personal job-search CRM"
         shareDescription={lead}
       />
