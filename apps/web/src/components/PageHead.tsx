@@ -16,9 +16,11 @@ function getShareUrl() {
 
 export const PageHead = ({
   title,
+  shareTitle = title,
   shareDescription,
 }: {
   title: string;
+  shareTitle?: string;
   shareDescription?: string;
 }) => {
   const shareUrl = shareDescription ? getShareUrl() : undefined;
@@ -35,13 +37,13 @@ export const PageHead = ({
           <meta property="og:type" content="website" />
           <meta property="og:site_name" content={siteMetadata.title} />
           <meta property="og:url" content={shareUrl.href} />
-          <meta property="og:title" content={title} />
+          <meta property="og:title" content={shareTitle} />
           <meta property="og:description" content={shareDescription} />
           <meta property="og:image" content={imageUrl} />
           <meta property="og:image:width" content="1359" />
           <meta property="og:image:height" content="856" />
           <meta name="twitter:card" content="summary_large_image" />
-          <meta name="twitter:title" content={title} />
+          <meta name="twitter:title" content={shareTitle} />
           <meta name="twitter:description" content={shareDescription} />
           <meta name="twitter:image" content={imageUrl} />
         </>
