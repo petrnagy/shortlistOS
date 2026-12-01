@@ -162,6 +162,7 @@ export default function HomeView() {
     <Layout>
       <PageHead
         title="shortlistOS | Job hunting is hard. Tracking it shouldn't be."
+        shareTitle="shortlistOS: a personal job-search CRM"
         shareDescription={lead}
       />
       <main className="relative z-10 flex w-full flex-col">
